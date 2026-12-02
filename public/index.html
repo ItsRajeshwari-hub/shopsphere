@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home">ShopSphere</a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+  <button id="openCart" class="cart-btn" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero" id="Home">
+  <h1>Things that make a room feel lived in.</h1>
+  <p>Ceramics, lighting and textiles in colours you can actually match. Free shipping over ₹999.</p>
+</section>
+
+<main>
+  <div class="controls">
+    <div id="chips" class="chips" role="group" aria-label="Categories"></div>
+    <label class="sort">Sort
+      <select id="sort">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="rating">Top rated</option>
+      </select>
+    </label>
+  </div>
+  <p id="resultInfo" class="info" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+</main>
+<section class="page-sec" id="blog">
+  <h2>Blog</h2>
+  <div class="posts">
+    <article><h3>How to choose a lamp for a small room</h3><p>Warm bulbs, low shades and where to place them.</p></article>
+    <article><h3>Caring for ceramics</h3><p>Simple habits that keep mugs and bowls looking new.</p></article>
+    <article><h3>Mixing textures at home</h3><p>Linen, wool and cotton: what works together.</p></article>
+  </div>
+</section>
+
+<section class="page-sec" id="about">
+  <h2>About us</h2>
+  <p>Hum ghar ke liye chhoti, kaam ki cheezein banate aur bechte hain. Yahan apni story likho.</p>
+</section>
+
+<section class="page-sec" id="contact">
+  <h2>Contact</h2>
+  <p>Email: hello@mystore.com<br>Phone: +91 00000 00000</p>
+</section>
+
+<footer>© 2026 ShopSphere . Demo store, no real payments are taken.</footer>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<aside id="drawer" class="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your cart</h2><button id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="ship"><span id="shipText"></span><div class="bar"><i id="shipBar"></i></div></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+    <button id="checkoutBtn" class="primary">Checkout</button>
+    <button id="clearBtn" class="link">Empty cart</button>
+  </div>
+</aside>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <form id="checkoutForm" novalidate>
+    <h2 id="mTitle">Delivery details</h2>
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Address<input name="address" required autocomplete="street-address"></label>
+    <div class="two">
+      <label>City<input name="city" required></label>
+      <label>Postcode<input name="zip" required inputmode="numeric"></label>
+    </div>
+    <p id="formError" class="error" role="alert"></p>
+    <div class="row"><span>Total</span><strong id="modalTotal"></strong></div>
+    <button class="primary" type="submit">Place order</button>
+    <button type="button" id="cancelModal" class="link">Back to cart</button>
+  </form>
+  <div id="success" class="success" hidden>
+    <h2>Order placed</h2>
+    <p id="successMsg"></p>
+    <button id="doneBtn" class="primary">Keep shopping</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
