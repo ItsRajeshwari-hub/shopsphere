@@ -149,3 +149,14 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .card .thumb .badge {
   z-index: 2;
 }
+/* Cart product image fix */
+.item .mini {
+  overflow: hidden;
+}
+
+.item .mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

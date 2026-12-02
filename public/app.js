@@ -37,7 +37,7 @@ function renderGrid() {
       <div class="thumb" style="background:${p.color}">${p.was ? '<span class="badge">Sale</span>' : ""}${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span aria-hidden="true">${p.icon}</span>`}</div>
       <div class="body">
         <h3>${p.name}</h3>
-        <div class="meta">${p.cat} · ★ ${p.rating}</div>
+        <div class="meta">${p.cat}${p.rating != null ? ` · ★ ${p.rating}` : ""}</div>
         <div class="price"><strong>${money(p.price)}</strong>${p.was ? `<s>${money(p.was)}</s>` : ""}</div>
         <button class="add" data-add="${p.id}">Add to cart</button>
       </div>
@@ -63,7 +63,7 @@ function renderCart() {
   $("#cartItems").innerHTML = state.cart.length ? state.cart.map(i => {
     const p = byId(i.id);
     return `<div class="item">
-      <div class="mini" style="background:${p.color}" aria-hidden="true">${p.icon}</div>
+      <div class="mini" style="background:${p.color || '#F2F4F7'}">${p.img ? `<img src="${p.img}" alt="${p.name}">` : (p.icon || "")}</div>
       <div><h4>${p.name}</h4>
         <div class="qty"><button data-dec="${p.id}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-inc="${p.id}" aria-label="Increase quantity">+</button></div>
         <button class="rm" data-rm="${p.id}">Remove</button></div>
