@@ -109,3 +109,43 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
   .top{flex-wrap:wrap}
 }
 .modal form[hidden]{display:none}
+/* Product image sizing fix */
+.thumb {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb .badge {
+  z-index: 1;
+}
+/* Product image size fix */
+.card .thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.card .thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.card .thumb .badge {
+  z-index: 2;
+}
